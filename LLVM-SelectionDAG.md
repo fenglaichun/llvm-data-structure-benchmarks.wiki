@@ -7,7 +7,10 @@ llvm/utils/TableGen/DAGISelEmitter.cpp
   std::stable_sort(Patterns.begin(), Patterns.end(),
                    PatternSortingPredicate(CGP));
   and the real compare function defined in PatternSortingPredicate
-  
+  1. Non Vector Type with Vector Type => Non Vector type is better
+  2. Non Float Type with Float Type => Non Float Type is better
+  3. the complexity of the pattern, larger complexity is better
+  4. the cost of the result insruction, the low cost is better
   bool operator()(const PatternToMatch *LHS, const PatternToMatch *RHS) {
     const TreePatternNode *LT = LHS->getSrcPattern();
     const TreePatternNode *RT = RHS->getSrcPattern();
